@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Punkteduell</title>
+<meta name="claude:search" content="Punktezähler für einen Spieleabend: Team Wischmopp gegen Team Saugroboter. Spiel 1 zählt 1 Punkt, Spiel 2 zählt 2 Punkte und so weiter; Spiele antippen, Namen aufdecken und dem Siegerteam die Punkte geben. Anzeigetafel in Creme, Gold und Espresso mit Sticker-Illustrationen von Mopp und Saugroboter, wie eine Spielshow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e3,#17110c);--paper:light-dark(#fffaf0,#241a12);--ink:light-dark(#1d1410,#fbf0dc);--mute:light-dark(#7a5c3e,#c9ad86);--line:light-dark(#1d1410,#a88654);--cream:#fff6e3;--sand:#e8cf9f;--gold:#c8902f;--esp:#2b1e15}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.script{font-family:"Kaushan Script","Brush Script MT",cursive;font-weight:400}
+.sticker{color:var(--cream);-webkit-text-stroke:.16em var(--line);paint-order:stroke fill;text-shadow:0 .07em 0 var(--line),0 0 0 #c9a46a}
+main{max-width:980px;margin:auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gH" x1="0" x2="1"><stop offset="0" stop-color="#f2d9a6"/><stop offset="1" stop-color="#b9894a"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d2ad"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e4"/><stop offset="1" stop-color="#cdb791"/></linearGradient>
+<linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55402f"/><stop offset="1" stop-color="#120c08"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2b6"/><stop offset="1" stop-color="#a87b3c"/></linearGradient>
+<g id="mopBase">
+<path d="M16 236H170C176 252 174 270 170 284Q163 296 155 285Q148 297 140 285Q133 297 125 285Q118 297 110 285Q103 297 95 285Q88 297 80 285Q73 297 65 285Q58 297 50 285Q43 297 35 285Q28 297 20 285Q12 270 16 236Z" fill="url(#gF)"/>
+<rect x="101" y="8" width="18" height="212" rx="9" fill="url(#gH)" transform="rotate(18 110 150)"/>
+<rect x="99" y="4" width="22" height="50" rx="11" fill="#3a281b" transform="rotate(18 110 150)"/>
+<circle cx="90" cy="219" r="13" fill="#b07f3a"/>
+<rect x="24" y="220" width="138" height="24" rx="11" fill="#3a281b"/>
+</g>
+<symbol id="mop" viewBox="-10 -10 210 320">
+<g fill="#fff6e3" stroke="#fff6e3" stroke-width="18" stroke-linejoin="round"><use href="#mopBase"/></g>
+<g stroke="#1d1410" stroke-width="4.5" stroke-linejoin="round"><use href="#mopBase"/></g>
+<path d="M33 252v24M48 250v28M63 252v24M78 250v28M93 252v24M108 250v28M123 252v24M138 250v28M153 252v24" stroke="#d2bb8f" stroke-width="3" stroke-linecap="round"/>
+<path d="M142 34L97 175" stroke="#fff6e3" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<rect x="36" y="226" width="60" height="6" rx="3" fill="#6e4f36"/>
+</symbol>
+<g id="roboBase">
+<path d="M24 96V136A116 56 0 0 0 256 136V96Z" fill="url(#gW)"/>
+<ellipse cx="140" cy="96" rx="116" ry="56" fill="#fdf4e4"/>
+<ellipse cx="140" cy="94" rx="103" ry="48" fill="url(#gT)"/>
+</g>
+<symbol id="robo" viewBox="-12 -2 304 212">
+<path d="M40 150L4 166M44 156L14 184M52 158L38 192M238 150L274 166M234 156L264 184" stroke="#1d1410" stroke-width="4" stroke-linecap="round"/>
+<g fill="#fff6e3" stroke="#fff6e3" stroke-width="18" stroke-linejoin="round"><use href="#roboBase"/></g>
+<g stroke="#1d1410" stroke-width="4.5" stroke-linejoin="round"><use href="#roboBase"/></g>
+<path d="M54 116L226 70" stroke="#0b0806" stroke-width="3"/>
+<path d="M66 82Q104 54 170 50" stroke="#fff6e3" stroke-width="6" stroke-linecap="round" opacity=".28"/>
+<ellipse cx="140" cy="94" rx="28" ry="14" fill="url(#gB)" stroke="#1d1410" stroke-width="3"/>
+<path d="M124 92l32-2" stroke="#1d1410" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="98" cy="110" rx="10" ry="5.5" fill="none" stroke="#e0b65c" stroke-width="3"/>
+<ellipse cx="184" cy="80" rx="10" ry="5.5" fill="none" stroke="#e0b65c" stroke-width="3"/>
+<path d="M182 132L228 120L229 138L184 150Z" fill="#1d1410" stroke="#1d1410" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="214" cy="130" r="3" fill="#e0b65c"/>
+<path d="M44 132Q140 176 236 132" stroke="#a8916b" stroke-width="3" fill="none" opacity=".6"/>
+</symbol>
+</defs>
+</svg>
+
+<style>
+header{position:relative;text-align:center;padding:26px 0 6px}
+header h1{margin:0;font-size:clamp(46px,9vw,76px);line-height:1.05;letter-spacing:.01em}
+header p{margin:4px 0 0;font-weight:600;color:var(--mute);font-size:17px}
+.ttl{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.5vw,14px)}
+.bu{width:clamp(34px,7vw,62px);flex:none}.bu.r{transform:scaleX(-1)}
+</style>
+<main>
+<header>
+
+<div class="ttl"><svg class="bu" viewBox="0 0 62 72" aria-hidden="true"><g stroke="#1d1410" stroke-width="2.5" fill="#e8cf9f" stroke-linejoin="round"><path d="M58 34Q30 28 6 32Q30 40 58 42Z"/><path d="M56 22Q34 6 14 2Q28 18 52 30Z"/><path d="M56 50Q34 58 16 68Q34 66 54 56Z"/></g><g fill="#c9a46a"><rect x="2" y="10" width="6" height="6" transform="rotate(20 5 13)"/><rect x="8" y="52" width="5" height="5" transform="rotate(35 10 54)"/><rect x="30" y="0" width="4" height="4" opacity=".7"/></g></svg><h1 class="script sticker">Punkteduell</h1><svg class="bu r" viewBox="0 0 62 72" aria-hidden="true"><g stroke="#1d1410" stroke-width="2.5" fill="#e8cf9f" stroke-linejoin="round"><path d="M58 34Q30 28 6 32Q30 40 58 42Z"/><path d="M56 22Q34 6 14 2Q28 18 52 30Z"/><path d="M56 50Q34 58 16 68Q34 66 54 56Z"/></g><g fill="#c9a46a"><rect x="2" y="10" width="6" height="6" transform="rotate(20 5 13)"/><rect x="8" y="52" width="5" height="5" transform="rotate(35 10 54)"/><rect x="30" y="0" width="4" height="4" opacity=".7"/></g></svg></div>
+<p>Team Wischmopp gegen Team Saugroboter</p>
+</header>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:0;margin-top:18px}
+.team{position:relative;border:4px solid var(--line);border-radius:26px;padding:clamp(10px,2.4vw,20px);padding-top:0;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 7px 0 var(--line)}
+.ta{background:linear-gradient(160deg,#f6e4bd,#dcb97c);color:#1d1410}
+.tb{background:linear-gradient(160deg,#3d2c1f,#150f0a);color:#fff6e3}
+.art{width:100%;height:clamp(112px,26vw,232px);margin-top:clamp(-50px,-5vw,-26px);display:flex;align-items:flex-end;justify-content:center}
+.art svg{width:100%;height:100%;overflow:visible}
+.tb .art svg{height:72%;margin-bottom:6%}
+.ta .art svg{transform-origin:60% 95%;animation:sway 4s ease-in-out infinite}
+.tb .art svg{animation:drive 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-6deg)}}
+@keyframes drive{25%{transform:translateX(-6%)}75%{transform:translateX(6%)}}
+.team.pop .art svg{animation:pop .7s ease-out}
+@keyframes pop{30%{transform:scale(1.15) rotate(4deg)}60%{transform:scale(.96)}}
+.team input{width:100%;max-width:260px;background:none;border:0;border-bottom:2px dashed currentColor;color:inherit;font:600 clamp(14px,3.4vw,21px) Fredoka,sans-serif;text-align:center;padding:4px 2px;border-radius:0}
+.score{font:700 clamp(64px,15vw,132px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 2px;-webkit-text-stroke:.05em var(--line);paint-order:stroke fill}
+.ta .score{color:#fffaf0;text-shadow:0 .05em 0 #1d1410}
+.tb .score{color:#f2d394;text-shadow:0 .05em 0 #000}
+.prog{width:100%;height:14px;border-radius:9px;border:3px solid var(--line);background:#fff6e3;overflow:hidden}
+.tb .prog{background:#4a3829}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,#c8902f 0 10px,#e0b65c 10px 20px);transition:width .6s ease}
+.need{font-size:14px;margin-top:6px;opacity:.85}
+.crown{position:absolute;top:10px;font-size:15px;font-weight:700;padding:3px 10px;border-radius:99px;border:2px solid var(--line);background:#c8902f;color:#1d1410;display:none}
+.ta .crown{left:10px}.tb .crown{right:10px}
+.team.lead .crown{display:block}
+.vs{align-self:center;width:clamp(48px,9vw,76px);aspect-ratio:1;margin:0 clamp(-14px,-1.5vw,-8px);z-index:2;border-radius:50%;border:4px solid var(--line);background:radial-gradient(circle at 35% 30%,#f2d394,#c8902f);display:grid;place-items:center;font:700 clamp(18px,3.4vw,28px) Fredoka,sans-serif;color:#1d1410;box-shadow:0 5px 0 var(--line)}
+#status{text-align:center;font-size:clamp(18px,2.8vw,22px);font-weight:600;margin:26px 0 16px;min-height:1.5em}
+#status b{color:var(--gold)}
+@media(max-width:520px){.team{border-radius:20px}.need{font-size:13px}}
+</style>
+<section class="board" aria-label="Punktestand">
+<div class="team ta" id="t0"><span class="crown">vorne</span><span class="art"><svg viewBox="-10 -10 210 320" preserveAspectRatio="xMidYMax meet"><use href="#mop"/></svg></span><input id="n0" aria-label="Name Team 1"><div class="score" id="s0">0</div><div class="prog"><i id="p0"></i></div><div class="need" id="r0"></div></div>
+<div class="vs" aria-hidden="true">VS</div>
+<div class="team tb" id="t1"><span class="crown">vorne</span><span class="art"><svg viewBox="-12 -2 304 212" preserveAspectRatio="xMidYMax meet"><use href="#robo"/></svg></span><input id="n1" aria-label="Name Team 2"><div class="score" id="s1">0</div><div class="prog"><i id="p1"></i></div><div class="need" id="r1"></div></div>
+</section>
+<p id="status" aria-live="polite"></p>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tile{position:relative;min-height:116px;border:3px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 5px 0 var(--line);padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.num{font:700 40px/1 Fredoka,sans-serif}
+.tile small{font-size:14px;color:var(--mute);text-align:center;overflow-wrap:anywhere;line-height:1.25}
+.tile .nm{font-weight:600;font-size:15px;color:inherit}
+.tile.wa{background:linear-gradient(160deg,#f6e4bd,#dcb97c);color:#1d1410}
+.tile.wb{background:linear-gradient(160deg,#3d2c1f,#150f0a);color:#fff6e3}
+.tile.wa small,.tile.wb small{color:inherit;opacity:.8}
+.tile .ic{position:absolute;top:-14px;right:-10px;width:46px;height:46px}
+.tile:not(.wa):not(.wb):not(.seen)::after{content:"?";position:absolute;top:8px;right:12px;font:700 18px Fredoka,sans-serif;color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;justify-content:center}
+.btn{min-height:46px;padding:10px 18px;border:3px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 4px 0 var(--line);font-weight:600}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.a{background:#e8cf9f;color:#1d1410}.btn.b{background:#2b1e15;color:#fff6e3}
+.note{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
+</style>
+<section aria-label="Spiele">
+<div class="grid" id="grid"></div>
+<div class="bar">
+<button class="btn" id="bUndo">Letzte Wertung zurücknehmen</button>
+<button class="btn" id="bEdit">Spiele bearbeiten</button>
+<button class="btn" id="bReset">Neuer Abend</button>
+</div>
+<p class="note">Spiel 1 zählt 1 Punkt, Spiel 2 zählt 2 Punkte und so weiter. Tippe ein Spiel an, um es aufzudecken.</p>
+</section>
+</main>
+
+<style>
+dialog{width:min(460px,92vw);border:4px solid var(--line);border-radius:26px;background:var(--paper);color:var(--ink);padding:22px;text-align:center;box-shadow:0 8px 0 var(--line)}
+dialog::backdrop{background:#120c08b8}
+dialog .kick{font-weight:600;color:var(--mute)}
+dialog h2{font-size:clamp(34px,8vw,46px);line-height:1.1;margin:6px 0 14px;overflow-wrap:anywhere}
+dialog .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px}
+dialog .btn svg{width:34px;height:34px;flex:none}
+.cover{width:100%;min-height:150px;border:4px dashed var(--line);border-radius:20px;background:repeating-linear-gradient(135deg,#e8cf9f 0 18px,#f2dcae 18px 36px);color:#1d1410;font:700 22px Fredoka,sans-serif;display:grid;place-items:center;margin:10px 0 4px}
+.reveal{animation:rev .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rev{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+#edit .er{display:flex;gap:8px;align-items:flex-start;margin-top:12px;text-align:left}
+#edit .er span{width:2.2em;font-weight:700;padding-top:10px}
+#edit .er div{flex:1;display:grid;gap:6px}
+#edit .rd{min-height:40px;font-size:15px}
+dialog .rule{font-size:17px;line-height:1.45;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--bg);border:2px dashed var(--mute)}
+dialog .ask{font-weight:600;margin:0}
+#edit input{width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Fredoka,sans-serif}
+#edit .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#edit .row2 .btn{margin-top:10px}
+#party{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#120c08cc;overflow:hidden}
+#party.on{display:grid}
+#party .card{position:relative;z-index:2;text-align:center;padding:24px;max-width:92vw}
+#party .card svg{width:min(240px,50vw);height:min(240px,50vw)}
+#party h2{margin:6px 0 4px;font-size:clamp(44px,10vw,80px);line-height:1.05}
+#party p{color:#f2d394;font-weight:600;font-size:20px;margin:0 0 18px}
+.cf{position:absolute;top:-20px;width:10px;height:14px;border:2px solid #1d1410;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<dialog id="game"></dialog>
+<dialog id="edit"></dialog>
+<div id="party" role="dialog" aria-modal="true" aria-label="Sieger"></div>
+
+<script>
+{
+const KEY='punkteduell';
+const DEF=['Team Wischmopp','Team Saugroboter'];
+const start=[
+['Feinschmecker','Bonbon nur mit Messer und Gabel aufmachen und essen. 3 pro Team.'],
+['Quick Dresser','Ballon in der Luft halten, dabei T-Shirt anziehen und wieder ausziehen, dann ist der Nächste dran. 3 oder 4 pro Team.'],
+['Strohhalm-Mustache','Strohhalme zwischen Nase und Mund einklemmen und in eine Flasche stecken. Kinderspiel, 4 pro Team.'],
+['Cookie Face','Keks vom Gesicht nur mit Grimassen in den Mund bekommen. 1 pro Team.'],
+['Blind Throw','Watte rückwärts werfen, ohne miteinander zu reden. 1 Kind und 1 Erwachsener pro Team.'],
+['Dangle Donut','Donut über die Stange, am Fuß hängend. 3 pro Team, Best of 3.'],
+['Take a Selfie','Mit der Rückkamera rückwärts einen Strohhalm in eine Flasche stecken, mit Filter-Twist. 3 pro Team.'],
+['Gesichts-Suppe','Per KI vermischte Gesichter: zur Klingel laufen und raten, wer drinsteckt. Ganzes Team.'],
+['Human Christmas Tree','Auf dem Körper in W-Haltung balancieren. 4 pro Team.'],
+['Weiße Weihnacht','Mehl mit Karten ohne Hände in einer Kette von der Schüssel auf die Waage bringen. Wer in 2 Minuten mehr schafft, gewinnt. 3 pro Team.']];
+const games0=()=>start.map(([n,d])=>({n,d,w:null,seen:false}));
+const fresh=()=>({v:2,teams:[...DEF],games:games0(),log:[],won:-1});
+let st=fresh();
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,cls)=>{const b=el('button',text,'btn'+(cls?' '+cls:''));b.type='button';b.onclick=fn;return b};
+const icon=(t,cls)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',t?'-12 -2 304 212':'-10 -10 210 320');if(cls)s.setAttribute('class',cls);const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href',t?'#robo':'#mop');s.append(u);return s};
+const teamBtn=(t,fn)=>{const b=btn(null,fn,t?'b':'a');b.append(icon(t),el('span',st.teams[t]));return b};
+const pts=n=>n+(n===1?' Punkt':' Punkte');
+
+function load(d){
+  if(d&&Array.isArray(d.games)&&d.games.length)st=d;
+  else{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.games)&&x.games.length)st=x}catch(e){}}
+  if(!Array.isArray(st.teams)||st.teams.length<2)st.teams=[...DEF];
+  if(st.teams[0]==='Team Rot')st.teams[0]=DEF[0];
+  if(st.teams[1]==='Team Blau')st.teams[1]=DEF[1];
+  if(st.v!==2){st.v=2;st.games=games0();st.log=[];st.won=-1}
+  st.games=st.games.slice(0,10).map(g=>({n:String(g.n??'Spiel'),d:String(g.d??''),w:g.w===0||g.w===1?g.w:null,seen:!!g.seen||g.w!==null}));
+  if(!Array.isArray(st.log))st.log=[];
+  if(typeof st.won!=='number')st.won=-1;
+}
+
+function tally(){
+  const s=[0,0];let rest=0;
+  st.games.forEach((g,i)=>g.w===null?rest+=i+1:s[g.w]+=i+1);
+  const total=s[0]+s[1]+rest,need=Math.floor(total/2)+1;
+  return{s,rest,total,need,win:s.findIndex(v=>v>=need)};
+}
+
+function render(){
+  const{s,rest,total,need,win}=tally();
+  s.forEach((v,i)=>{
+    $('s'+i).textContent=v;
+    if(document.activeElement!==$('n'+i))$('n'+i).value=st.teams[i];
+    $('p'+i).style.width=Math.min(100,v/need*100)+'%';
+    $('r'+i).textContent=v>=need?'Sieg gesichert!':'noch '+pts(need-v)+' zum Sieg';
+    $('t'+i).classList.toggle('lead',v>s[1-i]);
+  });
+  const stat=$('status');stat.textContent='';
+  if(win>=0)stat.append('🏆 ',el('b',st.teams[win]),' hat gewonnen!');
+  else if(rest===0)stat.textContent='Unentschieden! Zeit für ein Stechen.';
+  else stat.append('Zum Sieg braucht man ',el('b',need),' von '+total+' Punkten.');
+  $('grid').replaceChildren(...st.games.map((g,i)=>{
+    const b=el('button',null,'tile'+(g.w===null?'':g.w?' wb':' wa')+(g.seen?' seen':''));
+    b.type='button';b.onclick=()=>openGame(i);
+    b.setAttribute('aria-label','Spiel '+(i+1)+', '+pts(i+1)+(g.seen?', '+g.n:'')+(g.w!==null?', gewonnen von '+st.teams[g.w]:''));
+    b.append(el('span',i+1,'num'),el('small',pts(i+1)));
+    if(g.seen)b.append(el('small',g.n,'nm'));
+    if(g.w!==null)b.append(icon(g.w,'ic'));
+    return b;
+  }));
+  $('bUndo').disabled=!st.log.length;
+  if(win>=0&&st.won!==win){st.won=win;save();party(win)}
+  if(win<0&&st.won!==-1){st.won=-1;save()}
+}
+
+function setWinner(i,w){
+  const g=st.games[i];if(g.w===w)return;
+  st.log.push({i,prev:g.w});if(st.log.length>50)st.log.shift();
+  g.w=w;g.seen=true;save();render();
+  if(w!==null){const t=$('t'+w);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+
+function openGame(i){
+  const g=st.games[i],d=$('game');
+  const body=()=>{
+    const h=el('h2',g.n,'script');
+    d.replaceChildren(el('div','Spiel '+(i+1)+' · '+pts(i+1),'kick'),h);
+    if(g.d)d.append(el('p',g.d,'rule'));
+    d.append(el('p','Wer hat gewonnen?','ask'),
+      teamBtn(0,()=>{setWinner(i,0);d.close()}),teamBtn(1,()=>{setWinner(i,1);d.close()}));
+    if(g.w!==null)d.append(btn('Wertung zurücknehmen',()=>{setWinner(i,null);d.close()}));
+    d.append(btn('Schließen',()=>d.close()));
+    return h;
+  };
+  if(g.seen){body()}
+  else{
+    const c=btn('Tippen zum Aufdecken',()=>{g.seen=true;save();render();body().classList.add('reveal')});
+    c.className='cover';
+    d.replaceChildren(el('div','Spiel '+(i+1)+' · '+pts(i+1),'kick'),c,btn('Schließen',()=>d.close()));
+  }
+  d.showModal();
+}
+
+function party(w){
+  const p=$('party'),card=el('div',null,'card');
+  card.append(icon(w),el('h2',st.teams[w],'script sticker'),el('p','hat das Punkteduell gewonnen!'),btn('Weiter',()=>{p.classList.remove('on');p.replaceChildren()},w?'a':'a'));
+  const cols=['#e8cf9f','#c8902f','#fff6e3','#2b1e15','#f2d394'];
+  const bits=Array.from({length:70},(_,k)=>{const c=el('i',null,'cf');c.style.left=Math.random()*100+'%';c.style.background=cols[k%5];c.style.animationDuration=2+Math.random()*2.5+'s';c.style.animationDelay=Math.random()*1.2+'s';c.style.transform='rotate('+Math.random()*90+'deg)';return c});
+  p.replaceChildren(...bits,card);p.classList.add('on');
+  card.querySelector('button').focus();
+}
+
+$('bUndo').onclick=()=>{
+  const x=st.log.pop();if(!x)return;
+  st.games[x.i]&&(st.games[x.i].w=x.prev);save();render();
+};
+
+$('bEdit').onclick=()=>{
+  const d=$('edit'),draft=st.games.map(g=>({...g})),list=el('div');
+  const draw=()=>list.replaceChildren(...draft.map((g,i)=>{
+    const l=el('div',null,'er'),inp=el('input'),rd=el('input'),box=el('div');inp.id='g'+i;inp.value=g.n;inp.setAttribute('aria-label','Name Spiel '+(i+1));inp.oninput=()=>g.n=inp.value;
+    rd.id='r'+i;rd.value=g.d||'';rd.placeholder='Regel (optional)';rd.className='rd';rd.setAttribute('aria-label','Regel Spiel '+(i+1));rd.oninput=()=>g.d=rd.value;
+    box.append(inp,rd);l.append(el('span',(i+1)+'.'),box);return l;
+  }));
+  draw();
+  const two=el('div',null,'row2');
+  two.append(btn('Spiel hinzufügen',()=>{if(draft.length<10){draft.push({n:'Neues Spiel',d:'',w:null,seen:false});draw()}}),
+    btn('Letztes entfernen',()=>{if(draft.length>1){draft.pop();draw()}}));
+  d.replaceChildren(el('h2','Spiele bearbeiten','script'),el('div','Höchstens 10 Spiele. Die Position bestimmt die Punkte.','kick'),list,two,
+    btn('Reihenfolge mischen',()=>{for(let i=draft.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[draft[i],draft[j]]=[draft[j],draft[i]]}draw()}),
+    btn('Speichern',()=>{st.games=draft.map(g=>({...g,n:g.n.trim()||'Spiel'}));st.log=[];save();render();d.close()},'b'),
+    btn('Abbrechen',()=>d.close()));
+  d.showModal();
+};
+
+$('bReset').onclick=()=>{
+  const d=$('game');
+  d.replaceChildren(el('h2','Neuer Abend?','script'),el('p','Alle Punkte werden gelöscht und die Spiele wieder verdeckt. Teams und Spiele bleiben.'),
+    btn('Punkte löschen',()=>{st.games.forEach(g=>{g.w=null;g.seen=false});st.log=[];st.won=-1;save();render();d.close()},'b'),
+    btn('Abbrechen',()=>d.close()));
+  d.showModal();
+};
+
+[0,1].forEach(i=>$('n'+i).onchange=e=>{st.teams[i]=e.target.value.trim()||DEF[i];save();render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('party').classList.contains('on')){$('party').classList.remove('on');$('party').replaceChildren()}});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',st.games.map((g,i)=>({Spiel:i+1,Punkte:i+1,Name:g.n,Regel:g.d,Sieger:g.w===null?'':st.teams[g.w]}))));
+
+const boot=d=>{load(d);st.won=tally().win;render()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
